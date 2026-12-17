@@ -1,0 +1,5 @@
+const mongoose=require('mongoose'), Key=require('../models/IdempotencyKey'),Group=require('../models/Group');const {fail,id}=require('./validation');
+// Every mutation uses one transaction. Group version write serializes competing changes.
+function mutation(handler,status=200){return async(req,res)=>{const key=req.method==='POST'&&req.get('Idempotency-Key');const session=await mongoose.startSession();let result;try{await session.withTransaction(async()=>{if(key){const prior=await Key.findOne({key}).session(session);if(prior){result=prior;return;}}const data=await handler(req,session);result={status,response:{success:true,data}};if(key)await Key.create([{key,...result}],{session});});}catch(e){if(key&&e.code===11000){const prior=await Key.findOne({key});if(prior)result=prior;else throw e;}else throw e;}finally{await session.endSession();}res.status(result.status).json(result.response);};}
+async function lock(groupId,session){id(groupId);const g=await Group.findOneAndUpdate({_id:groupId,isDeleted:false},{$inc:{version:1}},{new:true,session});if(!g)fail('Group not found',404,'NOT_FOUND');return g;}
+module.exports={mutation,lock};

@@ -1,0 +1,1 @@
+const Audit=require('../models/AuditLog');const {id}=require('../middleware/validation');exports.list=async(req,res)=>res.json({success:true,data:await Audit.find(req.query.recordId?{recordId:id(req.query.recordId)}:{}).sort({time:1})});

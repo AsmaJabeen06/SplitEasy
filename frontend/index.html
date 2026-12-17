@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SplitEasy</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <h2>💸 SplitEasy</h2>
+        <small>Make splitting expenses simple</small>
+    </div>
+</header>
+
+<main class="container py-4">
+
+    <section>
+        <h3 class="brand">Welcome to SplitEasy! 👋</h3>
+        <p>Manage group expenses easily and settle up without confusion.</p>
+    </section>
+
+    <!-- Group Members -->
+    <section>
+        <h4>1. Add Group Members</h4>
+
+        <form id="memberForm">
+            <label>
+                Enter names separated by commas.
+            </label>
+
+            <input
+                class="form-control"
+                id="names"
+                required
+                placeholder="Example: Asma, Ayesha, Rahul"
+            >
+
+            <button class="btn btn-primary w-100">
+                Add Members
+            </button>
+        </form>
+
+        <div id="members"></div>
+    </section>
+
+    <!-- Add Expense -->
+    <section>
+        <h4>2. Add an Expense</h4>
+
+        <form id="expenseForm">
+
+            <label>Expense description</label>
+            <input
+                class="form-control"
+                id="description"
+                required
+                placeholder="Example: Lunch, Travel, Shopping"
+            >
+
+            <label>Amount (₹)</label>
+            <input
+                class="form-control"
+                id="amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+                placeholder="Enter amount"
+            >
+
+            <label>Who paid?</label>
+            <select
+                class="form-select"
+                id="payer"
+                required>
+            </select>
+
+            <label>How should this expense be split?</label>
+            <select class="form-select" id="splitType">
+                <option value="equal">Split equally</option>
+                <option value="custom">Custom split</option>
+            </select>
+
+            <label>Who participated in this expense?</label>
+            <div id="participants"></div>
+
+            <button
+                class="btn btn-primary w-100"
+                id="expenseSubmit">
+                Add Expense
+            </button>
+
+            <button
+                type="button"
+                id="cancelEdit"
+                class="btn btn-outline-secondary d-none">
+                Cancel edit
+            </button>
+
+        </form>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Expense</th>
+                        <th>Amount</th>
+                        <th>Paid by</th>
+                        <th>Split</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="expenses"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Tax and Tip -->
+    <section>
+        <h4>3. Add Tax or Tip (Optional)</h4>
+
+        <p>
+            Tax and tip are shared according to each
+            person's expense share.
+        </p>
+
+        <form id="extraForm">
+
+            <label>Tax (₹)</label>
+            <input
+                id="tax"
+                class="form-control"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <label>Tip (₹)</label>
+            <input
+                id="tip"
+                class="form-control"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <label>Who paid the tax or tip?</label>
+            <select
+                id="extraPayer"
+                class="form-select">
+            </select>
+
+            <button class="btn btn-primary w-100">
+                Calculate Expenses
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section>
+        <h4>4. Calculate &amp; Settle</h4>
+
+        <button
+            id="calculate"
+            class="btn btn-primary w-100">
+            Calculate Expenses
+        </button>
+
+        <div class="row g-2 my-3" id="cards"></div>
+
+        <h6>INDIVIDUAL BALANCE SUMMARY</h6>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Paid</th>
+                        <th>Share</th>
+                        <th>Repayment</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="balances"></tbody>
+            </table>
+        </div>
+
+        <h6>FINAL SETTLEMENT</h6>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="settlement"></tbody>
+        </table>
+
+        <div id="paymentNotice"></div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <button
+                id="copy"
+                class="btn btn-outline-primary">
+                Copy Summary
+            </button>
+
+            <button
+                id="share"
+                class="btn btn-outline-primary">
+                Share
+            </button>
+
+            <button
+                onclick="window.print()"
+                class="btn btn-outline-primary">
+                Print / PDF
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Repayment -->
+    <section>
+        <h4>5. Record Repayment</h4>
+
+        <form id="paymentForm">
+
+            <label>Who is paying?</label>
+            <select
+                id="from"
+                class="form-select"
+                required>
+            </select>
+
+            <label>Who is receiving?</label>
+            <select
+                id="to"
+                class="form-select"
+                required>
+            </select>
+
+            <p id="owed"></p>
+
+            <label>Repayment amount (₹)</label>
+            <input
+                id="payment"
+                class="form-control"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button class="btn btn-primary w-100">
+                Record Payment
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Expense History -->
+    <section>
+        <h4>6. Expense History</h4>
+
+        <p>Saved expense records</p>
+
+        <button
+            id="clear"
+            class="btn btn-outline-danger">
+            Clear History
+        </button>
+
+        <div id="history"></div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

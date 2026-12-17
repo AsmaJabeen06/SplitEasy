@@ -1,0 +1,143 @@
+body {
+    background: #f5f6fb;
+    color: #242b40;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: white;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e7f0;
+}
+
+header h2,
+.brand {
+    color: #5264f5;
+    font-weight: 700;
+}
+
+main.container {
+    max-width: 1000px;
+}
+
+section {
+    background: white;
+    border: 1px solid #e5e7f0;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #263a7010;
+}
+
+h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.btn {
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.btn-primary {
+    background: #5264f5;
+    border-color: #5264f5;
+}
+
+.table {
+    font-size: .9rem;
+    margin-top: 16px;
+}
+
+.table th {
+    background: #f0f2ff;
+    color: #5264f5;
+}
+
+.member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e5e7f0;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-top: 8px;
+}
+
+.metric {
+    border: 1px solid #dfe3ed;
+    border-radius: 8px;
+    padding: 15px;
+    height: 100%;
+}
+
+.metric strong {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.metric small {
+    color: #667085;
+}
+
+.positive,
+.negative {
+    border-radius: 20px;
+    padding: 4px 9px;
+    white-space: nowrap;
+}
+
+.positive {
+    background: #d5eee2;
+    color: #217b53;
+}
+
+.negative {
+    background: #fbe0e3;
+    color: #c63e4d;
+}
+
+#participants label {
+    font-weight: 400;
+}
+
+#participants input[type=number] {
+    max-width: 180px;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+h6 {
+    font-size: .85rem;
+    color: #667085;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+@media print {
+    header,
+    section:not(:has(#balances)) {
+        display: none;
+    }
+
+    button {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+}

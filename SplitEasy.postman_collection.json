@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "SplitEasy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "groupId",
+      "value": ""
+    },
+    {
+      "key": "rahulId",
+      "value": ""
+    },
+    {
+      "key": "priyaId",
+      "value": ""
+    },
+    {
+      "key": "arjunId",
+      "value": ""
+    },
+    {
+      "key": "snehaId",
+      "value": ""
+    },
+    {
+      "key": "expenseId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Groups",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Members",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/groups/{{groupId}}/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add member",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/groups/{{groupId}}/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Meena\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Expenses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/expenses?groupId={{groupId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dinner",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/expenses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"description\": \"Dinner\",\n  \"category\": \"Food\",\n  \"amount\": 1000,\n  \"paidBy\": \"{{snehaId}}\",\n  \"participants\": [\n    \"{{rahulId}}\",\n    \"{{priyaId}}\",\n    \"{{arjunId}}\"\n  ],\n  \"splitType\": \"equal\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Read expense",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/expenses/{{expenseId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update expense",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/expenses/{{expenseId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Dinner updated\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete expense",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/expenses/{{expenseId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Repay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/payments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"from\": \"Sneha\",\n  \"to\": \"Rahul\",\n  \"amount\": 500\n}"
+        }
+      }
+    },
+    {
+      "name": "Settlement",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/groups/{{groupId}}/settlement",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/groups/{{groupId}}/summary",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reports",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/expenses?groupId={{groupId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Audit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auditlogs?recordId={{expenseId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Import",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/import",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"members\": [\n    \"Rahul\"\n  ],\n  \"expenses\": []\n}"
+        }
+      }
+    }
+  ]
+}

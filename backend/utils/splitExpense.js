@@ -1,0 +1,3 @@
+const {fail}=require('../middleware/validation');
+function split(total,members,type='equal',custom={}){if(!members.length)fail('Select participants');if(type==='equal'){const base=Math.floor(total/members.length),rem=total%members.length;return members.map((m,i)=>({memberId:m._id,paise:base+(i<rem?1:0)}));}if(type!=='custom')fail('Invalid split type');const shares=members.map(m=>({memberId:m._id,paise:custom[String(m._id)]}));if(shares.some(s=>!Number.isSafeInteger(s.paise)||s.paise<0)||shares.reduce((a,s)=>a+s.paise,0)!==total)fail('Custom shares must total expense');return shares;}
+module.exports=split;

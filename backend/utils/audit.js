@@ -1,0 +1,1 @@
+const Audit=require('../models/AuditLog');module.exports=async(model,action,oldValue,newValue,session)=>Audit.create([{collection:model.collection.name,recordId:(newValue||oldValue)._id,action,oldValue,newValue,time:new Date()}],{session});
